@@ -1,34 +1,35 @@
 # htu21d
 
-Capteur de température et d'humidité **HTU21D** branché en I2C sur un Raspberry Pi,
-publié dans **Home Assistant** par MQTT (avec l'annonce automatique *discovery*).
+**HTU21D** temperature and humidity sensor wired over I2C to a Raspberry Pi, published to **Home Assistant** over
+MQTT (with MQTT discovery).
 
-## Fichiers
+> Code comments and log messages are in French.
 
-- `htu21d_mqtt.py` : le service. Mesure toutes les 2 s, lisse sur 3 mesures et publie
-  dès qu'une valeur bouge (au moins une fois par minute pour que Home Assistant voie le capteur vivant).
-- `htu21d.py` : lecture simple du capteur, utile pour tester le câblage.
+## Files
+
+- `htu21d_mqtt.py`: the service. Measures every 2 s, smooths over the last 3 readings and publishes as soon as a
+  value changes (at least once a minute, so Home Assistant sees the sensor as alive).
+- `htu21d.py`: simple sensor reading, handy to test the wiring.
 
 ## Installation
 
 ```sh
-sudo apt install python3-smbus2 python3-paho-mqtt   # ou pip install smbus2 paho-mqtt
+sudo apt install python3-smbus2 python3-paho-mqtt   # or: pip install smbus2 paho-mqtt
 ```
 
-Activer l'I2C (`raspi-config` → *Interface Options* → *I2C*). Le capteur répond à l'adresse `0x40`
-sur le bus 1.
+Enable I2C (`raspi-config` → *Interface Options* → *I2C*). The sensor answers at address `0x40` on bus 1.
 
-Identifiants MQTT dans `~/.cred/cred_htu21d.json` :
+MQTT credentials go in `~/.cred/cred_htu21d.json`:
 
 ```json
 {"user": "...", "passw": "..."}
 ```
 
-L'adresse du broker (`BROKER`) se règle en haut de `htu21d_mqtt.py`.
+The broker address (`BROKER`) is set at the top of `htu21d_mqtt.py`.
 
-## Service systemd
+## systemd service
 
-`/etc/systemd/system/mqtt-htu21d.service` :
+`/etc/systemd/system/mqtt-htu21d.service`:
 
 ```ini
 [Unit]
@@ -53,6 +54,6 @@ WantedBy=multi-user.target
 sudo systemctl enable --now mqtt-htu21d
 ```
 
-## Licence
+## License
 
-GPLv3, voir [LICENSE](LICENSE).
+GPLv3, see [LICENSE](LICENSE).
